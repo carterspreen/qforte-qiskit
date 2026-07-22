@@ -3,6 +3,8 @@
 Manual run:
   conda activate qiskit_env_v1
   python hardware_runs/4_assemble.py dry_run
+  python hardware_runs/4_assemble.py nd4_only_production_run
+  python hardware_runs/4_assemble.py nd8_only_production_run
 """
 
 from __future__ import annotations

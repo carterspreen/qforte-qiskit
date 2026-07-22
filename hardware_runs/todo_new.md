@@ -74,6 +74,152 @@ unless additional resubmission handling is added.
 Also do not submit the existing `hardware_circuits.qpy` to a different backend.
 That QPY was transpiled as ISA circuits for the original backend.
 
+## Preferred New Workflow: `nd8_only_production_run`
+
+The current code now supports a dedicated hardware-run profile:
+
+```text
+nd8_only_production_run
+```
+
+This profile runs only:
+
+- `stochastic_Nd_8_Nw_500_Nmfe_200`
+
+It uses the same production sub-options:
+
+- `Nd = 8`
+- `Nw = 500`
+- `Nmfe = 200`
+- total shots per correlation = `100,000`
+- measured powers `k = 1, 2, 3`
+- `TRANSPILE_OPTIMIZATION_LEVEL = 3`
+
+It also advances the random-number generator past the original production
+`Nd=1`, `Nd=2`, and `Nd=4` stochastic draws before planning `Nd=8`. This keeps
+the `Nd=8` qDRIFT sample stream aligned with the original `production_run`
+ordering.
+
+### Plan On The New Backend
+
+After `hardware_runs/secrets/ibm_quantum_runtime.json` points to the new IBM
+Quantum instance and `ibm_berlin`, run:
+
+```bash
+QFORTE_IBM_BACKEND_SOURCE=runtime \
+conda run -n qiskit_env_v1 python hardware_runs/1_plan_only.py nd8_only_production_run
+```
+
+Review:
+
+```bash
+jq '{run_id, profile, backend, num_circuits, total_executions, profile_points}' \
+  hardware_runs/runs/diatomic_h2_sto_3g_uqk_hardware_preliminary_nd8_only_production_run_M_4_kmax_3_seed_330623/plan/plan_metadata.json
+```
+
+Expected:
+
+- backend source = `runtime`
+- resolved backend = `ibm_berlin`
+- circuits = `4500`
+- total executions = `900000`
+- submit chunks/jobs = `9`
+
+### Submit
+
+Open the explicit submit gate in `hardware_runs/2_submit.py`:
+
+```python
+SUBMIT_TO_QPU = True
+CONFIRMATION_TEXT = "SUBMIT_QFORTE_HARDWARE"
+```
+
+Then run:
+
+```bash
+conda run -n qiskit_env_v1 python hardware_runs/2_submit.py nd8_only_production_run
+```
+
+Immediately relock `hardware_runs/2_submit.py`:
+
+```python
+SUBMIT_TO_QPU = False
+```
+
+### Retrieve
+
+```bash
+conda run -n qiskit_env_v1 python hardware_runs/3_retrieve.py nd8_only_production_run
+```
+
+Rerun retrieval until all 9 jobs are ready.
+
+### Assemble
+
+```bash
+conda run -n qiskit_env_v1 python hardware_runs/4_assemble.py nd8_only_production_run
+```
+
+Confirm:
+
+```bash
+jq '{retrieval_complete, pending_job_count, assembled_point_count, skipped_points, records}' \
+  hardware_runs/runs/diatomic_h2_sto_3g_uqk_hardware_preliminary_nd8_only_production_run_M_4_kmax_3_seed_330623/assembled/hardware_overlap_records.json
+```
+
+Expected final state:
+
+- `retrieval_complete: true`
+- `pending_job_count: 0`
+- `assembled_point_count: 1`
+- `skipped_points: []`
+
+## Sibling Workflow: `nd4_only_production_run`
+
+The code also supports the analogous Nd=4-only hardware-run profile:
+
+```text
+nd4_only_production_run
+```
+
+This profile runs only:
+
+- `stochastic_Nd_4_Nw_500_Nmfe_200`
+
+It uses the same production sub-options:
+
+- `Nd = 4`
+- `Nw = 500`
+- `Nmfe = 200`
+- total shots per correlation = `100,000`
+- measured powers `k = 1, 2, 3`
+- `TRANSPILE_OPTIMIZATION_LEVEL = 3`
+
+It advances the random-number generator past the original production `Nd=1`
+and `Nd=2` stochastic draws before planning `Nd=4`, keeping this Nd=4-only
+sample stream aligned with the original `production_run` ordering.
+
+Run the four-stage workflow as:
+
+```bash
+QFORTE_IBM_BACKEND_SOURCE=runtime \
+conda run -n qiskit_env_v1 python hardware_runs/1_plan_only.py nd4_only_production_run
+
+conda run -n qiskit_env_v1 python hardware_runs/2_submit.py nd4_only_production_run
+
+conda run -n qiskit_env_v1 python hardware_runs/3_retrieve.py nd4_only_production_run
+
+conda run -n qiskit_env_v1 python hardware_runs/4_assemble.py nd4_only_production_run
+```
+
+Expected plan shape:
+
+- circuits = `4500`
+- total executions = `900000`
+- submit chunks/jobs = `9`
+- default run directory =
+  `hardware_runs/runs/diatomic_h2_sto_3g_uqk_hardware_preliminary_nd4_only_production_run_M_4_kmax_3_seed_330623`
+
 ## If Resubmission Is Needed On The Same Backend
 
 Ask Codex to add a small targeted resubmission workflow. The script should:
@@ -160,4 +306,3 @@ Expected final state:
 - `pending_job_count: 0`
 - `assembled_point_count: 5`
 - `skipped_points: []`
-

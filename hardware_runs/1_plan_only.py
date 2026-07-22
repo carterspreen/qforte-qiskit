@@ -4,6 +4,8 @@ Manual run:
   conda activate qiskit_env_v1
   python hardware_runs/1_plan_only.py dry_run
   python hardware_runs/1_plan_only.py production_run
+  python hardware_runs/1_plan_only.py nd4_only_production_run
+  python hardware_runs/1_plan_only.py nd8_only_production_run
 
 For real submission planning, set BACKEND_SOURCE = "runtime" below after your
 IBM credentials are saved. The default "fake" backend is for local validation

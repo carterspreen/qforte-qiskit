@@ -5,8 +5,20 @@
 qiskit-ibm.json
 hardware_runs/secrets/*
 !hardware_runs/secrets/ibm_quantum_runtime.example.json
+
+# Hardware run artifacts. Keep regenerable transpiled planning bundles ignored,
+# but allow the lightweight submit manifests, retrieved counts, and assembled
+# result matrices/records to be versioned.
 hardware_runs/runs/*
 !hardware_runs/runs/.gitkeep
+!hardware_runs/runs/*/
+hardware_runs/runs/*/*
+!hardware_runs/runs/*/submit/
+!hardware_runs/runs/*/submit/**
+!hardware_runs/runs/*/retrieve/
+!hardware_runs/runs/*/retrieve/**
+!hardware_runs/runs/*/assembled/
+!hardware_runs/runs/*/assembled/**
 
 __pycache__/
 *.py[cod]

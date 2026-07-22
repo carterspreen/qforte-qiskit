@@ -49,6 +49,15 @@ MEASURE_C0 = False
 ENFORCE_C0_EXACT = True
 STOCHASTIC_WEIGHT_CONVENTION = "group_pauli_l1_norm"
 
+PRODUCTION_STOCHASTIC_POINTS = [
+    {
+        "Nd": nd,
+        "Nw": 500,
+        "Nmfe": 200,
+    }
+    for nd in [1, 2, 4, 8]
+]
+
 PROFILE_CONFIGS = {
     "dry_run": {
         "standard": [
@@ -70,13 +79,36 @@ PROFILE_CONFIGS = {
                 "Nmfe": 10_000,
             }
         ],
+        "stochastic": [dict(point) for point in PRODUCTION_STOCHASTIC_POINTS],
+    },
+    "nd8_only_production_run": {
+        "standard": [],
         "stochastic": [
             {
-                "Nd": nd,
+                "Nd": 8,
                 "Nw": 500,
                 "Nmfe": 200,
             }
-            for nd in [1, 2, 4, 8]
+        ],
+        "rng_skip_stochastic": [
+            dict(point)
+            for point in PRODUCTION_STOCHASTIC_POINTS
+            if int(point["Nd"]) in {1, 2, 4}
+        ],
+    },
+    "nd4_only_production_run": {
+        "standard": [],
+        "stochastic": [
+            {
+                "Nd": 4,
+                "Nw": 500,
+                "Nmfe": 200,
+            }
+        ],
+        "rng_skip_stochastic": [
+            dict(point)
+            for point in PRODUCTION_STOCHASTIC_POINTS
+            if int(point["Nd"]) in {1, 2}
         ],
     },
 }
@@ -407,6 +439,36 @@ def iter_profile_points(profile):
         }
 
 
+def advance_rng_for_profile(profile, rng, sampling_model):
+    skipped = PROFILE_CONFIGS[profile].get("rng_skip_stochastic", [])
+    if not skipped:
+        return []
+    skip_summaries = []
+    for stochastic in skipped:
+        nd = int(stochastic["Nd"])
+        nw = int(stochastic["Nw"])
+        draw_count = 0
+        for _power in powers_to_measure():
+            for _instance_index in range(nw):
+                rng.choice(
+                    sampling_model["group_indices"],
+                    size=nd,
+                    replace=True,
+                    p=sampling_model["probabilities"],
+                )
+                draw_count += 1
+        skip_summaries.append(
+            {
+                "Nd": nd,
+                "Nw": nw,
+                "Nmfe": int(stochastic["Nmfe"]),
+                "rng_choice_calls_skipped": draw_count,
+                "rng_group_indices_skipped": draw_count * nd,
+            }
+        )
+    return skip_summaries
+
+
 def powers_to_measure():
     start = 0 if MEASURE_C0 else 1
     return list(range(start, MAX_CORRELATION_POWER + 1))
@@ -433,6 +495,12 @@ def build_hardware_circuit_plan(profile, backend_source=IBM_BACKEND_SOURCE):
     )
     pass_manager = make_pass_manager(target_backend)
     rng = np.random.default_rng(RANDOM_SEED)
+    rng_skip_summaries = advance_rng_for_profile(profile, rng, bundle["sampling_model"])
+    if rng_skip_summaries:
+        log_progress(
+            "Advanced RNG over skipped stochastic production point(s): "
+            f"{rng_skip_summaries}"
+        )
 
     circuits = []
     circuit_index = []
@@ -574,6 +642,7 @@ def build_hardware_circuit_plan(profile, backend_source=IBM_BACKEND_SOURCE):
         "measure_c0": MEASURE_C0,
         "enforce_c0_exact": ENFORCE_C0_EXACT,
         "random_seed": RANDOM_SEED,
+        "rng_skip_stochastic": rng_skip_summaries,
         "dt": bundle["dt"],
         "hf_count_key": bundle["hf_count_key"],
         "backend": {

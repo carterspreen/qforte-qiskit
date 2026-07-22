@@ -3,6 +3,8 @@
 Manual run:
   conda activate qiskit_env_v1
   python hardware_runs/2_submit.py dry_run
+  python hardware_runs/2_submit.py nd4_only_production_run
+  python hardware_runs/2_submit.py nd8_only_production_run
 
 This script is intentionally hard to submit accidentally. To submit real QPU
 jobs, first generate a runtime-backed plan with 1_plan_only.py, then edit both
