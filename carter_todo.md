@@ -22,3 +22,9 @@ Useful implementation references are:
 - `notes/stochastic_srqk.tex`
 
 Good plots to make include overlap-matrix error versus qDRIFT depth, UQK energy error versus qDRIFT depth, noisy versus noiseless energy estimates, and primitive grouped-circuit depth histograms. A compact table of the best few H2 and H4 parameter choices would also be very helpful.
+
+## Current Next Tasks
+
+1. Add and run an `nd6_only_production_run` hardware profile. This should be analogous to the existing Nd-only production profiles, using the same production settings (`Nw = 500`, `Nmfe = 200`, `TRANSPILE_OPTIMIZATION_LEVEL = 3`, same molecule/reference choices), but with `Nd = 6`. The goal is to fill in the hardware-depth trend between `Nd = 4` and `Nd = 8` and identify where the depth/noise falloff begins to dominate.
+
+2. Add a post-selection option to the hardware aggregation/assembly workflow. The option should preserve the raw retrieved counts, but when estimating the MFE fidelities, optionally discard count contributions from bitstrings that violate particle-number conservation and projected-spin symmetry. The output metadata should record whether post-selection was used, the symmetry criteria, the kept/discarded shot counts or fractions for each MFE experiment, and both raw versus post-selected overlap/correlation errors when available.
