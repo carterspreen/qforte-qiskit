@@ -5,6 +5,7 @@ Manual run:
   python hardware_runs/1_plan_only.py dry_run
   python hardware_runs/1_plan_only.py production_run
   python hardware_runs/1_plan_only.py nd4_only_production_run
+  python hardware_runs/1_plan_only.py nd6_only_reduced_production_run
   python hardware_runs/1_plan_only.py nd8_only_production_run
 
 For real submission planning, set BACKEND_SOURCE = "runtime" below after your

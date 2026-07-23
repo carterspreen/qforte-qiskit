@@ -26,6 +26,7 @@ is listed as `n/a`.
 | production | ibm_miami | stochastic | 2 | 500 | 200 | 100000 | 1.01293 | 0.253354 |
 | production | ibm_miami | stochastic | 4 | 500 | 200 | 100000 | 1.00039 | 0.250219 |
 | nd4_only | ibm_berlin | stochastic | 4 | 500 | 200 | 100000 | 1.00241 | 0.250724 |
+| nd6_reduced | ibm_berlin | stochastic | 6 | 388 | 200 | 77600 | 1.06356 | 0.266017 |
 | nd8_only | ibm_berlin | stochastic | 8 | 500 | 200 | 100000 | 1.37950 | 0.345041 |
 | dry_run | ibm_miami | standard |  |  | 1024 |  | 3.20880 | 0.802587 |
 | dry_run | ibm_miami | stochastic | 1 | 5 | 512 | 2560 | 1.75075 | 0.437898 |
@@ -39,6 +40,7 @@ is listed as `n/a`.
 | production | ibm_miami | stochastic | 2 | 0.194459 | 0.312314 | 0.452202 | n/a |
 | production | ibm_miami | stochastic | 4 | 0.241109 | 0.300204 | 0.381771 | n/a |
 | nd4_only | ibm_berlin | stochastic | 4 | 0.249687 | 0.294785 | 0.376283 | n/a |
+| nd6_reduced | ibm_berlin | stochastic | 6 | 0.269415 | 0.314749 | 0.386897 | n/a |
 | nd8_only | ibm_berlin | stochastic | 8 | 0.376785 | 0.414156 | 0.427270 | n/a |
 | dry_run | ibm_miami | standard |  | 0.523752 | 1.09491 | 1.38838 | n/a |
 | dry_run | ibm_miami | stochastic | 1 | 0.256888 | 0.545244 | 0.860233 | n/a |
@@ -59,3 +61,9 @@ The strongest current stochastic points are:
 
 The `Nd=4` result is notably consistent across the original `ibm_miami`
 production run and the follow-up `ibm_berlin` run.
+
+The reduced `Nd=6` point on `ibm_berlin` has `dS_F = 1.06356`, which is worse
+than the two `Nd=4` hardware points but clearly better than the `Nd=8` point.
+This is consistent with the current depth/noise falloff story, with the caveat
+that the `Nd=6` run used fewer stochastic instances (`Nw = 388`) than the
+`Nd=4` and `Nd=8` runs (`Nw = 500`).

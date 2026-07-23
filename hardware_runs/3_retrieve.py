@@ -4,6 +4,7 @@ Manual run:
   conda activate qiskit_env_v1
   python hardware_runs/3_retrieve.py dry_run
   python hardware_runs/3_retrieve.py nd4_only_production_run
+  python hardware_runs/3_retrieve.py nd6_only_reduced_production_run
   python hardware_runs/3_retrieve.py nd8_only_production_run
 
 This script only needs saved job IDs. The original submit process does not need

@@ -111,6 +111,21 @@ PROFILE_CONFIGS = {
             if int(point["Nd"]) in {1, 2}
         ],
     },
+    "nd6_only_reduced_production_run": {
+        "standard": [],
+        "stochastic": [
+            {
+                "Nd": 6,
+                "Nw": 388,
+                "Nmfe": 200,
+            }
+        ],
+        "rng_skip_stochastic": [
+            dict(point)
+            for point in PRODUCTION_STOCHASTIC_POINTS
+            if int(point["Nd"]) in {1, 2, 4}
+        ],
+    },
 }
 
 MFE_LABELS = ["F1", "F2_plus", "F2_i"]
