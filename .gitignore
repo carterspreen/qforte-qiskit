@@ -23,6 +23,7 @@ hardware_runs/runs/*/*
 __pycache__/
 *.py[cod]
 .pytest_cache/
+final_plot_generation/.mplconfig/
 
 # Psi4/qforte scratch-style text output.
 *.out

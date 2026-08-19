@@ -1,0 +1,49 @@
+{
+  "caveats": [
+    "Hardware C4 was not measured.",
+    "Nd=6 used Nw=388; Nd=1,2,4,8 production qDRIFT points used Nw=500.",
+    "Hardware qDRIFT improves correlation estimates relative to full Trotter, but does not yet produce robust final energies."
+  ],
+  "figures": {
+    "plot1": {
+      "pdf": "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot1_noiseless_standard_baseline.pdf",
+      "png": "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot1_noiseless_standard_baseline.png"
+    },
+    "plot2": {
+      "pdf": "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot2_noiseless_qdrift_landscape.pdf",
+      "png": "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot2_noiseless_qdrift_landscape.png"
+    },
+    "plot3": {
+      "pdf": "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot3_hardware_trotter_vs_qdrift.pdf",
+      "png": "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot3_hardware_trotter_vs_qdrift.png"
+    }
+  },
+  "generated_at_utc": "2026-08-06T19:34:24.714774Z",
+  "inputs": {
+    "hardware_record_count": 7,
+    "plot1_exact_stochastic_csv": "/Users/nstair/Src/qforte-qiskit/notebooks/diatomic_h2_sto_3g/experiments/uqk_overlap_hyperparameters/data/plot1_exact_stochastic_overlap_error_backend_local_noiseless_statevector_M_4_dt_0p1.csv",
+    "plot2_stochastic_csv": "/Users/nstair/Src/qforte-qiskit/notebooks/diatomic_h2_sto_3g/experiments/uqk_overlap_hyperparameters/data/plot2_stochastic_shot_budget_overlap_error_backend_local_noiseless_statevector_M_4_dt_0p1.csv",
+    "plot3_standard_csv": "/Users/nstair/Src/qforte-qiskit/notebooks/diatomic_h2_sto_3g/experiments/uqk_overlap_hyperparameters/data/plot3_standard_nmfe_overlap_error_backend_local_noiseless_statevector_M_4_dt_0p1.csv"
+  },
+  "outputs": [
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot1_noiseless_standard_baseline_data.csv",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot1_noiseless_standard_baseline_data.json",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot2_exact_stochastic_enriched_errors.csv",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot2_exact_stochastic_enriched_errors.json",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot2_finite_stochastic_enriched_errors.csv",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot2_finite_stochastic_enriched_errors.json",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot3_hardware_enriched_errors.csv",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot3_hardware_enriched_errors.json",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot1_noiseless_standard_baseline.png",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot1_noiseless_standard_baseline.pdf",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot2_noiseless_qdrift_landscape.png",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot2_noiseless_qdrift_landscape.pdf",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot3_hardware_trotter_vs_qdrift.png",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/figures/plot3_hardware_trotter_vs_qdrift.pdf",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot3_hardware_summary.md",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/plot1_energy_followup_notes.md",
+    "/Users/nstair/Src/qforte-qiskit/final_plot_generation/tables/final_figure_caveats.md"
+  ],
+  "reference_npz": "/Users/nstair/Src/qforte-qiskit/notebooks/diatomic_h2_sto_3g/experiments/uqk_overlap_hyperparameters/S_reference/diatomic_h2_sto_3g_S_reference_exact_trotter_backend_local_noiseless_statevector_M_4_dt_0p1_uqk_overlap_matrix.npz",
+  "script": "final_plot_generation/make_final_plots.py"
+}

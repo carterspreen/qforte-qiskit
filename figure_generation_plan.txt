@@ -1,0 +1,27 @@
+# The goal here is now to collect any or all data generated in this repository and make three to four interesting plots out of it.
+
+I'd like you to propose three concrete polots who's results will tell an interesting story. 
+
+The story as I see it: 
+
+From the noiseless emulation results we see that trotterized unitary quantum krylov is able to give meaningful energy predictions for H2 as the accuracy of the overlap matrix is good 
+enough to do so.
+
+We then analyze noiseless emulation results (for difference in correlation functions or overlap matricies) with finite measuremet for stochastic unitary quantum krylov, looking specifically at 
+the behavior with nd and nw.
+
+Hardware results for full trotterization and poor, as the circuit depth is likely too large, and no meaningful information can be extracted from the correlation function estimate
+
+Comparatively, Hardware results for low nd = 1,2,4 stochastic uqk correlation funcitons/overlap matriceis is much better (than full trotter), but still not good enough to generate 
+meaningful energy estimates.
+
+The plots generated in 03_qiskit_uqk_hyperparameter_experiment.ipynb and the aggregated hardware data in temp_summary.md are good starting places.
+
+I need two things concretely:
+
+1. A specific suggestion that I can give feedback on, for the three plots you inted to make to tell this story. Additionally, any suggestions for Additionally (locally runable) follow up calculations
+that would help tell the scientific story.
+
+2. Once (1) is acomplished a concrete prompt that will facilitate generation of said figures
+
+Just focus on (1) for now.
